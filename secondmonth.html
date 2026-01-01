@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our New Year ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family: 'Comfortaa', 'Poppins', "Segoe UI", Roboto, Arial, sans-serif; background:linear-gradient(120deg,#0b0b0f,#1a1a2e,#23233a); color:white; overflow-x:hidden; }
+section { min-height:100vh; padding:80px 20px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; transition: all 1s ease; gap:15px; }
+.hidden { display:none; opacity:0; }
+h1,h2 { font-weight:700; margin:15px 0; font-size:2em; }
+p { font-size:1.3em; margin:10px 0; line-height:1.5; word-break: break-word; }
+.btn,input,.gift { font-family: 'Comfortaa', 'Poppins', "Segoe UI", Arial, sans-serif; }
+.btn { padding:14px 28px; border-radius:30px; border:none; background:#f5f5f7; color:#000; font-size:16px; cursor:pointer; transition:transform 0.2s,background 0.2s; margin-top:20px; }
+.btn:hover { transform:scale(1.05); background:#ffd1e8; }
+input { padding:12px; border-radius:20px; border:none; width:240px; text-align:center; margin-top:15px; font-size:16px; }
+.popFade { opacity:0; transform: scale(0.6); animation: popFadeAnim 0.5s forwards ease-out; }
+@keyframes popFadeAnim { to { opacity:1; transform:scale(1); } }
+@keyframes softPop { 0%{transform:scale(0.5);opacity:0;}60%{transform:scale(2.6);opacity:1;}100%{transform:scale(3.2);opacity:0.85;} }
+.note { max-width:600px; background: rgba(255,255,255,0.1); padding:25px; border-radius:20px; margin-top:30px; backdrop-filter:blur(8px); line-height:1.5; text-align:center; }
+/* Gift box */
+.gift { width:150px; height:150px; background:#ffb6c1; border-radius:15px; position:relative; cursor:pointer; margin-top:40px; display:flex; align-items:center; justify-content:center; transition: transform 0.3s; }
+.gift:hover { transform:scale(1.1); }
+.gift::before { content:''; position:absolute; width:20px; height:150px; background:#fff; left:50%; transform:translateX(-50%);}
+.gift::after { content:''; position:absolute; width:150px; height:20px; background:#fff; top:50%; transform:translateY(-50%); }
+/* Language toggle */
+#langToggle { position: fixed; top: 20px; left:20px; padding:6px 12px; border-radius:12px; border:none; background:#ffd1e8; color:#000; cursor:pointer; font-size:14px; z-index:999; }
+/* Sparkle particles */
+.sparkle { position:absolute; width:6px; height:6px; background:#fff; border-radius:50%; opacity:0.8; animation:sparkleAnim 1s forwards; }
+@keyframes sparkleAnim { 0%{transform:scale(0);opacity:1;}100%{transform:scale(1.5);opacity:0;} }
+/* Floating hearts */
+.heart { position:fixed; bottom:-20px; font-size:18px; animation: floatUp 6s linear infinite; opacity:0.7; }
+@keyframes floatUp { from{transform:translateY(0);} to{transform:translateY(-120vh);} }
+/* Typewriter animation */
+.typewriter-text { overflow:hidden; border-right: .15em solid #fff; white-space:nowrap; animation: typing 5s steps(1000, end), blink 0.75s step-end infinite; display:inline-block; }
+@keyframes typing { from { width:0 } to { width:100% } }
+@keyframes blink { 50% { border-color: transparent; } }
+</style>
+</head>
+<body onload="resetAll()">
+
+<button id="langToggle" onclick="toggleLang()">AR</button>
+
+<!-- PreIntro -->
+<section id="preIntro" style="background:black; justify-content:flex-end; padding-bottom:80px; position:relative;">
+  <button class="btn" id="preIntroBtn" onclick="launchFirework()">✨ Click me ✨</button>
+  <p style="margin-top:12px; font-size:13px; opacity:0.7;">↑ this one</p>
+  <div id="rocket" style="position:absolute; bottom:20px; width:10px; height:28px; background:white; border-radius:6px; display:none;"></div>
+</section>
+
+<!-- Intro -->
+<section id="intro" class="hidden">
+  <h1 id="introTitle">Happy New Year, my love 🎆</h1>
+  <p id="introText">This is our first New Year together… even with the distance.</p>
+  <button class="btn" id="introBtn" onclick="goNext('memory')">Start the surprise 🤍</button>
+</section>
+
+<!-- Memory -->
+<section id="memory" class="hidden">
+  <h2 id="memoryTitle">Our first 2 months ✨</h2>
+  <p id="memoryText">Every message. Every laugh. Every late night.</p>
+  <div class="note" id="memoryNote">
+Being with you has changed my life in so many ways you don't understand.<br>No matter what happens in the future, I want to it to be with you.
+  </div>
+  <button class="btn" id="memoryBtn" onclick="goNext('game1')">Play a little game 🎮</button>
+</section>
+
+<!-- Games -->
+<section id="game1" class="hidden">
+  <h2>Quick question 😏</h2>
+  <p>When did we start talking?</p>
+  <input id="answer1" placeholder="Type your answer">
+  <button class="btn" onclick="checkAnswer('game1','October 22')">Submit</button>
+  <p id="result1"></p>
+  <button class="btn hidden" onclick="retryQuestion('game1')">Retry</button>
+</section>
+
+<section id="game2" class="hidden">
+  <h2>Question 2 🎂</h2>
+  <p>When is my birthday?</p>
+  <input id="answer2" placeholder="Type your answer">
+  <button class="btn" onclick="checkAnswer('game2','August 5 2005')">Submit</button>
+  <p id="result2"></p>
+  <button class="btn hidden" onclick="retryQuestion('game2')">Retry</button>
+</section>
+
+<section id="game3" class="hidden">
+  <h2>Question 3 🌸</h2>
+  <p>What is my favorite season?</p>
+  <input id="answer3" placeholder="Type your answer">
+  <button class="btn" onclick="checkAnswer('game3','Spring')">Submit</button>
+  <p id="result3"></p>
+  <button class="btn hidden" onclick="retryQuestion('game3')">Retry</button>
+</section>
+
+<section id="game4" class="hidden">
+  <h2>Surprise question ❤️</h2>
+  <p>Who do you love the most?</p>
+  <input id="answer4" placeholder="Type your answer">
+  <button class="btn" onclick="checkAnswer('game4','any')">Submit</button>
+  <p id="result4"></p>
+  <button class="btn hidden" onclick="retryQuestion('game4')">Retry</button>
+</section>
+
+<!-- Heart Gift Section -->
+<section id="giftSection" class="hidden">
+  <h2>You unlocked a gift 🎁</h2>
+  <p>Tap the box</p>
+  <div class="gift" id="giftBox" onclick="openGift()"></div>
+  <div id="heartContainer" class="hidden">
+    <div style="font-size:80px;">❤️</div>
+    <h2>My Heart.</h2>
+    <p id="heartText"></p>
+  </div>
+  <button class="btn hidden" id="giftNextBtn" onclick="goNext('final')">Go to next page</button>
+</section>
+
+<!-- Final Love Letter Section -->
+<section id="final" class="hidden" style="gap:25px;">
+  <h1 id="finalTitle">I love you ❤️</h1>
+  <div class="gift" id="finalGift" onclick="openFinalGift()"></div>
+  <p id="finalText" class="note hidden">
+First of all I LOVE YOU SOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO MMMMMMMMMMMMMMMMMMMMUUUUUUUUUUUUUUUUUUUUUUUCCCCCCCCCCHHHHHHHHHHHHHHHHHHHHHHH MY BEAUTIFUL LITTLE PRINCESS:)) AND HAPPY NEW YEAR AND HAPPY FIRST SECOND MONTH! I am soooooooooo excited to go in this new year with you! Like I'm fr goin int this year with a Syrian baddie!!?? LIKE UGHHHH. I'm fr going in this year with a 1000000000000000/10!!?? that's just wild. I am sooooo lucky and sooo happy to have you in my life and to be with you:) And remember and never forget...YOU ARE MINE!!!! YOU'RE MINE AND MINE ALONE!! NO ONE ELSE CAN HAVE YOU OR BE WITH YOU OTHER THAN ME. And ofc I am all yours too my love:) I'm so lucky to be yours and yours only likeeeeeeeee you really want me???? what other wish can be better than that??? ABSOLUTELY NOTHIN. I am so blessed to spend every second, every minute, every hour and everyday with you starting from now on this year. We have gone through things already and I can't wait to face more challenges with you and win against them. A lot of people would've given up already just because of the distance and time difference, but not us. nononono I won't allow it. I won't allow you to give up and I won't allow my self to give up just because it's hard. Yk what else is hard?? jkkkkkkk T_T I LOVE YOUU. btw you are stuck with me forever and there's no refund. You have just been the greatest person to ever exist and I am so glad I am with that person like cmonnnnnnnnnn how lucky can a man be??? I just want to say thank you for everything that you have done for me this past couple months and I am sososososo sorry for all the mistakes I have made. I promise this year will be better for us. I will be better and I will love you even more than I do rn and it will be more exciting and fun. I wish this year treats you the best and that you strive and be the person you wanna be. Just know that I will support you and be with you through anything that you want to do and want to be. I will always be here by your side no matter the distance between us my love. As long as I'm alive just know that you have a fan cheering on you and supporting you and being proud of you no matter how big or small your achievements are. I may not show it a lot, but man I am fr your number 1 fan on everything that you do. Anywasssss did I say I LOVE YOUUUUUUUUUUUUUUUUUUUUUUUUUUUUU yet? No? well I LOVE YOUUUU SO FCKIN MUCH MY BEAUTIFUL ANGLE. HAPPY NEW YEAR AGAIN AND HAPPY FIRST SECOND MONTH! I CANNOT WAIT TO GET THROUGH THIS YEAR WITH YOU AND START ANOTHER ONE:) I'll always be yours. I wish I can give you a bigggg kisss and a biggg hug right now, but this is all I can give you for now. Dw I'm saving it all up for when we see each other? Ima give it all to you and many many many moreeee. UGHH LIKE I MISS U SO BADDDDDDDDDDDDDDDDD. I pray and hope that God protects us and our relationship and help us get through any obstacles that come our way so that one day we can be together forever:) From yours truly.
+  </p>
+  <button class="btn hidden" id="toMomBtn" onclick="goNext('forMom')">Go to next page</button>
+</section>
+
+<!-- Mom Letter Section -->
+<section id="forMom" class="hidden" style="gap:25px;">
+  <h1 id="forMomTitle">For Mom 💖</h1>
+  <div class="gift" id="momGift" onclick="openMomGift()"></div>
+  <p id="forMomText" class="note hidden">
+HEY MOM! HAPPY NEW YEAR! I hope and pray that you are having a good day and a good new year. May God bless you with a very good year this year. I hope you daughters don't give you a hard time this time around and help around instead of stressing you out all the time. And don't stress out too much because it's bad for your beauty and your hair will turn gray, which I'm sure you don't want. I wish I can help you out in anyway with handling things so your shoulders aren't as heavy as they are right now. Maybe I can't right now, but I hope that in the future you let me have the honor to help you out sometimes. You and your daughter Rose means so much to me in ways that you guys don't understand. You may not know me yet very well, but I do hope you see the good in me and the intentions I have. I'm still inexperience and still learning about stuff, but I do hope to learn from you one day as well. Once again I thank you for trusting your beautiful daughter with me. I don't deserve her yet, but one day I will become a man that do deserve her for who and what she is. I promise you to only bring smile and laughter to her and make sure she does not go through any pain in this relationship that we have. I understand it is still early and we are still new, but I enjoy building a very strong bond and relationship with Rose that no matter what we go through nothing can bring us down. Thank you and I appreciate you for accepting me and supporting us for what we have right now. You are such a good mother because if you weren't Rose would not be the person that she is right now. Mother reflects their daughter so please keep being their image and role model. Once again happy new year mom and I pray for your safety and good health so that you live a long life and see the world that me and your daughter will create one day. We love you and please stay safe!
+  </p>
+  <button class="btn hidden" id="toNextYearBtn" onclick="goNext('nextYear')">Go to last page</button>
+</section>
+
+<!-- Last Page -->
+<section id="nextYear" class="hidden">
+  <h1 id="nextYearTitle">Till Next Year! I Love You.</h1>
+</section>
+
+<script>
+let attempts={game1:3,game2:3,game3:3,game4:3};
+let arabicMode=false;
+
+function resetAll(){
+  attempts={game1:3,game2:3,game3:3,game4:3};
+  arabicMode=false;
+  document.getElementById('langToggle').innerText='AR';
+  document.querySelectorAll('section').forEach(s=>{s.classList.add('hidden'); s.style.opacity='1';});
+  document.getElementById('preIntro').classList.remove('hidden');
+  ['rocket','giftBox','finalGift','momGift'].forEach(id=>{ const el=document.getElementById(id); if(el){el.style.display='flex'; el.style.opacity='1'; el.style.transform='translateX(-50%)';}});
+  ['giftNextBtn','toMomBtn','toNextYearBtn'].forEach(id=>{const el=document.getElementById(id); if(el) el.classList.add('hidden');});
+  document.getElementById('heartContainer').classList.add('hidden');
+  document.getElementById('heartText').innerText='';
+  document.getElementById('finalText').classList.add('hidden');
+  document.getElementById('forMomText').classList.add('hidden');
+}
+
+// Navigation
+function goNext(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+  const sec=document.getElementById(id);
+  sec.classList.remove('hidden');
+  animateSection(sec);
+}
+
+function animateSection(sec){
+  sec.querySelectorAll('h1,h2,p,button,.note,.gift,input').forEach(el=>{ if(el) el.classList.add('popFade'); });
+}
+
+// Games
+function checkAnswer(game,correct){
+  let ans=document.getElementById('answer'+game.slice(-1)).value.trim();
+  const result=document.getElementById('result'+game.slice(-1));
+  if(correct==='any' || ans===correct){
+    result.innerText='Correct 💖';
+    const nextGame={game1:'game2',game2:'game3',game3:'game4',game4:'giftSection'}[game];
+    setTimeout(()=>goNext(nextGame),1200);
+  } else {
+    attempts[game]--;
+    if(attempts[game]>0){
+      result.innerText=`Wrong 😢 (${attempts[game]} tries left)`;
+    } else {
+      const retryBtn=document.querySelector(`#${game} button.hidden`);
+      if(retryBtn) retryBtn.classList.remove('hidden');
+    }
+  }
+}
+
+function retryQuestion(game){
+  attempts[game]=3;
+  document.getElementById('answer'+game.slice(-1)).value='';
+  document.getElementById('result'+game.slice(-1)).innerText='';
+  const retryBtn=document.querySelector(`#${game} button.hidden`);
+  if(retryBtn) retryBtn.classList.add('hidden');
+}
+
+// Fireworks & hearts
+function launchFirework(){
+  const rocket=document.getElementById('rocket');
+  const pre=document.getElementById('preIntro');
+  rocket.style.display='block';
+  rocket.style.left='50%';
+  rocket.style.transform='translateX(-50%)';
+  rocket.animate([{bottom:'20px',opacity:1},{bottom:'50%'}],{duration:1400,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{
+    rocket.style.opacity='0';
+    setTimeout(()=>rocket.remove(),300);
+    const glow=document.createElement('div');
+    glow.style.position='absolute';
+    glow.style.inset='0';
+    glow.style.background='radial-gradient(circle at center, rgba(255,255,255,0.95), rgba(255,182,193,0.6), black)';
+    glow.style.animation='softPop 1.6s ease-out forwards';
+    pre.appendChild(glow);
+    for(let i=0;i<18;i++){
+      const h=document.createElement('div');
+      h.innerText='🤍';
+      h.style.position='absolute';
+      h.style.left='50%';
+      h.style.top='50%';
+      h.animate([{transform:'translate(-50%,-50%) scale(0.6)',opacity:0},{transform:`translate(${Math.random()*200-100}px,${Math.random()*200-100}px) scale(1)`,opacity:1}],{duration:1600,easing:'ease-out',fill:'forwards'});
+      pre.appendChild(h);
+      setTimeout(()=>h.remove(),1600);
+    }
+    setTimeout(()=>{
+      pre.style.transition='opacity 1.4s ease';
+      pre.style.opacity='0';
+      setTimeout(()=>{
+        pre.classList.add('hidden');
+        goNext('intro');
+        startHearts();
+      },1400);
+    },1200);
+  },1400);
+}
+
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerText='🤍';
+    heart.style.left=Math.random()*100+'vw';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },700);
+}
+
+// Gifts
+function openGift(){
+  const box=document.getElementById('giftBox');
+  const btn=document.getElementById('giftNextBtn');
+  const container=document.getElementById('heartContainer');
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=(Math.random()*150-75)+'px';
+    s.style.top=(Math.random()*150-75)+'px';
+    box.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+  box.style.transition='transform 0.8s, opacity 0.8s';
+  box.style.transform='scale(2) rotate(20deg)';
+  box.style.opacity='0';
+  setTimeout(()=>{
+    box.remove();
+    container.classList.remove('hidden');
+    document.getElementById('heartText').innerText="I'm giving my heart to you. Please take care of it.";
+    btn.classList.remove('hidden');
+  },800);
+}
+
+function openFinalGift(){
+  const box=document.getElementById('finalGift');
+  const btn=document.getElementById('toMomBtn');
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=(Math.random()*150-75)+'px';
+    s.style.top=(Math.random()*150-75)+'px';
+    box.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+  box.style.transition='transform 0.8s, opacity 0.8s';
+  box.style.transform='scale(2) rotate(20deg)';
+  box.style.opacity='0';
+  setTimeout(()=>{
+    box.remove();
+    document.getElementById('finalText').classList.remove('hidden');
+    btn.classList.remove('hidden');
+  },800);
+}
+
+function openMomGift(){
+  const box=document.getElementById('momGift');
+  const btn=document.getElementById('toNextYearBtn');
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=(Math.random()*150-75)+'px';
+    s.style.top=(Math.random()*150-75)+'px';
+    box.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+  box.style.transition='transform 0.8s, opacity 0.8s';
+  box.style.transform='scale(2) rotate(20deg)';
+  box.style.opacity='0';
+  setTimeout(()=>{
+    box.remove();
+    document.getElementById('forMomText').classList.remove('hidden');
+    btn.classList.remove('hidden');
+  },800);
+}
+
+// Mini heart game on final page
+document.getElementById('final').addEventListener('click', e => {
+  if(e.target.tagName === 'SECTION'){
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerText='💖';
+    heart.style.left=e.clientX+'px';
+    heart.style.top=e.clientY+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+});
+
+// Language toggle
+function toggleLang() {
+  arabicMode = !arabicMode;
+  document.getElementById('langToggle').innerText = arabicMode ? 'EN' : 'AR';
+
+  // Translate only Mom letter for now
+  const momText = document.getElementById('forMomText');
+  if (arabicMode) {
+    momText.innerHTML = `
+مرحبا أمي! سنة جديدة سعيدة! أتمنى وأدعو أن يكون يومك سعيدًا وسنة جديدة رائعة. أسأل الله أن يبارك لك هذه السنة ويمنحك الخير الكثير. أتمنى ألا تسبب لك بناتك المتاعب هذه المرة وأن يساعدن بدلًا من أن يرهقنك دائمًا. ولا تضغطي كثيرًا لأنه سيؤثر على جمالك وقد يتحول شعرك إلى اللون الرمادي، وأنا متأكد أنك لا تريدين ذلك. أتمنى لو أستطيع مساعدتك في أي شيء للتخفيف عن كاهلك. ربما لا أستطيع الآن، لكني آمل أن تسمحي لي في المستقبل بأن أساعدك أحيانًا. أنت وابنتك روز تعنيان لي الكثير بطريقة قد لا تفهمونها. قد لا تعرفينني جيدًا بعد، لكن آمل أن ترين حسن نيتي وما أفعله. أنا ما زلت مبتدئًا وأتعلم، لكني آمل أن أتعلم منك يومًا ما أيضًا. شكرًا مرة أخرى لثقتك الجميلة في ابنتك. أنا لا أستحقها بعد، لكن يومًا ما سأصبح الرجل الذي يستحقها لما هي عليه. أعدك بأن أجلب لها الابتسامة والضحك فقط وأتأكد من أنها لا تمر بأي ألم في علاقتنا. أفهم أنه ما زال الوقت مبكرًا ونحن ما زلنا جدد، لكني أستمتع ببناء علاقة قوية مع روز بحيث لا يمكن لأي شيء أن يزعزعنا. شكرًا لك وأقدر قبولك ودعمك لنا لما لدينا الآن. أنت أم رائعة لأن روز لما تكوني أمًا رائعة، لم تكن لتصبح الشخص الذي هي عليه الآن. الأم تعكس ابنتها، فاستمري في أن تكوني قدوة لها. مرة أخرى سنة جديدة سعيدة وأدعو لك بالسلامة والصحة الجيدة لتعيشي حياة طويلة وترى العالم الذي سنخلقه أنا وابنتك يومًا ما. نحن نحبك، وارجو أن تبقي بأمان!
+    `;
+  } else {
+    momText.innerHTML = `
+HEY MOM! HAPPY NEW YEAR! I hope and pray that you are having a good day and a good new year. May God bless you with a very good year this year. I hope you daughters don't give you a hard time this time around and help around instead of stressing you out all the time. And don't stress out too much because it's bad for your beauty and your hair will turn gray, which I'm sure you don't want. I wish I can help you out in anyway with handling things so your shoulders aren't as heavy as they are right now. Maybe I can't right now, but I hope that in the future you let me have the honor to help you out sometimes. You and your daughter Rose means so much to me in ways that you guys don't understand. You may not know me yet very well, but I do hope you see the good in me and the intentions I have. I'm still inexperience and still learning about stuff, but I do hope to learn from you one day as well. Once again I thank you for trusting your beautiful daughter with me. I don't deserve her yet, but one day I will become a man that do deserve her for who and what she is. I promise you to only bring smile and laughter to her and make sure she does not go through any pain in this relationship that we have. I understand it is still early and we are still new, but I enjoy building a very strong bond and relationship with Rose that no matter what we go through nothing can bring us down. Thank you and I appreciate you for accepting me and supporting us for what we have right now. You are such a good mother because if you weren't Rose would not be the person that she is right now. Mother reflects their daughter so please keep being their image and role model. Once again happy new year mom and I pray for your safety and good health so that you live a long life and see the world that me and your daughter will create one day. We love you and please stay safe!
+    `;
+  }
+}
+</script>
+</body>
+</html>
